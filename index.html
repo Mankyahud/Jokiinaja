@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="description" content="Joki Video Animasi - Platform pembuatan video animasi profesional">
+    <title>Jokiinaja - Joki Video Animasi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="manifest" href="#" id="manifestPlaceholder">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #A599FF;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --success: #48BB78;
+            --warning: #ECC94B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            transition: background 0.3s, color 0.3s;
+            padding-bottom: 80px;
+        }
+
+        body.dark-mode {
+            --light: #1A202C;
+            --dark: #F7FAFC;
+            background: #1A202C;
+            color: #F7FAFC;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+        }
+
+        body.dark-mode .bottom-nav {
+            background: #2D3748;
+        }
+
+        .bottom-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            color: #718096;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode .card-custom {
+            background: #2D3748;
+            color: #F7FAFC;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .progress-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .progress-step:hover {
+            transform: translateX(5px);
+        }
+
+        .progress-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: all 0.3s;
+        }
+
+        .progress-step.completed .progress-icon {
+            background: var(--success);
+            color: white;
+        }
+
+        .progress-step.active .progress-icon {
+            background: var(--primary);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .chat-container {
+            max-width: 100%;
+            height: calc(100vh - 250px);
+            overflow-y: auto;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+        }
+
+        body.dark-mode .chat-container {
+            background: #2D3748;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+
+        .chat-bubble {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 15px;
+            background: #EDF2F7;
+            word-wrap: break-word;
+        }
+
+        body.dark-mode .chat-bubble {
+            background: #4A5568;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-input-container {
+            position: fixed;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .chat-input-container {
+            background: #2D3748;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 0.5rem;
+            color: #718096;
+            font-style: italic;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-area:hover {
+            background: rgba(108, 99, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        .file-upload-area.dragover {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: var(--secondary);
+        }
+
+        .package-card {
+            border: 2px solid #E2E8F0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .package-card:hover, .package-card.selected {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .price-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .notification {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            display: none;
+            animation: slideInRight 0.3s;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        body.dark-mode .notification {
+            background: #2D3748;
+            color: white;
+        }
+
+        .hero-illustration {
+            width: 100%;
+            max-width: 300px;
+            margin: 2rem auto;
+            display: block;
+        }
+
+        .rating-stars {
+            font-size: 2rem;
+            color: #ECC94B;
+            cursor: pointer;
+        }
+
+        .rating-stars i:hover {
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .chat-bubble {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar-custom">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <h4 class="m-0"><i class="bi bi-play-circle-fill"></i> Jokiinaja</h4>
+                <div>
+                    <button class="btn btn-light btn-sm me-2" onclick="app.toggleDarkMode()">
+                        <i class="bi bi-moon-fill"></i>
+                    </button>
+                    <span class="badge bg-light text-dark" id="notificationBadge" style="display: none;">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-bell-fill me-2 text-primary"></i>
+            <span id="notificationText"></span>
+        </div>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="container mt-4">
+        
+        <!-- Home Page -->
+        <div class="page active" id="homePage">
+            <svg class="hero-illustration" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="250" cy="200" r="150" fill="#E0E7FF"/>
+                <rect x="150" y="150" width="200" height="150" rx="10" fill="#6C63FF"/>
+                <circle cx="200" cy="200" r="20" fill="#A599FF"/>
+                <circle cx="250" cy="200" r="20" fill="#A599FF"/>
+                <circle cx="300" cy="200" r="20" fill="#A599FF"/>
+                <path d="M 170 250 L 200 220 L 230 250" stroke="white" stroke-width="5" fill="none"/>
+            </svg>
+            
+            <h2 class="text-center mb-4">Selamat Datang di Jokiinaja! 🎬</h2>
+            <p class="text-center text-muted mb-4">Platform joki video animasi profesional untuk mahasiswa dan pelajar</p>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card-custom card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-plus-circle-fill text-primary" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3">Buat Pesanan</h5>
+                            <p class="text-muted">Pesan video animasi dengan mudah</p>
+                            <button class="btn btn-primary-custom" onclick="app.showPage('orderPage')">Mulai Pesan</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card-custom card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-graph-up text-success" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3">Pantau Progres</h5>
+                            <p class="text-muted">Lihat progres pengerjaan real-time</p>
+                            <button class="btn btn-primary-custom" onclick="app.showPage('ordersPage')">Lihat Pesanan</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card-custom card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-chat-dots-fill text-warning" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3">Chat Kreator</h5>
+                            <p class="text-muted">Komunikasi langsung dengan tim</p>
+                            <button class="btn btn-primary-custom" onclick="app.showPage('chatPage')">Mulai Chat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom card mt-4">
+                <div class="card-body">
+                    <h5><i class="bi bi-lightning-fill text-warning"></i> Fitur Unggulan</h5>
+                    <ul class="mt-3">
+                        <li>✅ Pemesanan cepat tanpa registrasi</li>
+                        <li>✅ Progres real-time</li>
+                        <li>✅ Chat langsung dengan kreator</li>
+                        <li>✅ Revisi sesuai ketentuan</li>
+                        <li>✅ Harga terjangkau untuk pelajar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Page -->
+        <div class="page" id="ordersPage">
+            <h2 class="mb-4"><i class="bi bi-list-check"></i> Pesanan Saya</h2>
+            <div id="ordersList"></div>
+        </div>
+
+        <!-- Order Form Page -->
+        <div class="page" id="orderPage">
+            <h2 class="mb-4"><i class="bi bi-plus-circle"></i> Buat Pesanan Baru</h2>
+            
+            <div class="card-custom card">
+                <div class="card-body">
+                    <h5 class="mb-4">Pilih Paket Animasi</h5>
+                    <div class="row" id="packageList">
+                        <div class="col-md-4 mb-3">
+                            <div class="package-card" onclick="app.selectPackage('basic', 50000)">
+                                <h6>Paket Basic</h6>
+                                <p class="text-muted small">Durasi: 30 detik</p>
+                                <p class="fw-bold">Rp 50.000</p>
+                                <small>✓ 1x Revisi</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="package-card" onclick="app.selectPackage('standard', 100000)">
+                                <h6>Paket Standard</h6>
+                                <p class="text-muted small">Durasi: 1 menit</p>
+                                <p class="fw-bold">Rp 100.000</p>
+                                <small>✓ 2x Revisi</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="package-card" onclick="app.selectPackage('premium', 200000)">
+                                <h6>Paket Premium</h6>
+                                <p class="text-muted small">Durasi: 2 menit</p>
+                                <p class="fw-bold">Rp 200.000</p>
+                                <small>✓ 3x Revisi</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label class="form-label">Jenis Animasi</label>
+                        <select class="form-select" id="animationType">
+                            <option value="whiteboard">Whiteboard Animation</option>
+                            <option value="2d">2D Character</option>
+                            <option value="motion">Motion Graphics</option>
+                            <option value="explainer">Explainer Video</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <label class="form-label">Deskripsi / Naskah</label>
+                        <textarea class="form-control" id="orderDescription" rows="4" placeholder="Jelaskan konsep video animasi yang Anda inginkan..."></textarea>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <label class="form-label">Upload File (Opsional)</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="bi bi-cloud-upload" style="font-size: 3rem; color: var(--primary);"></i>
+                            <p class="mt-2">Drag & Drop file atau klik untuk upload</p>
+                            <small class="text-muted">PDF, Word, gambar, atau audio</small>
+                            <input type="file" id="fileInput" style="display: none;" multiple>
+                        </div>
+                        <div id="fileList" class="mt-2"></div>
+                    </div>
+                    
+                    <div class="price-display text-center mt-4">
+                        Total: <span id="totalPrice">Rp 0</span>
+                    </div>
+                    
+                    <button class="btn btn-primary-custom w-100 mt-3" onclick="app.submitOrder()">
+                        <i class="bi bi-check-circle"></i> Buat Pesanan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Page -->
+        <div class="page" id="chatPage">
+            <h2 class="mb-4"><i class="bi bi-chat-dots"></i> Chat dengan Kreator</h2>
+            
+            <div class="chat-container" id="chatContainer"></div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                Kreator sedang mengetik...
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="chatInput" placeholder="Ketik pesan...">
+                    <button class="btn btn-primary-custom" onclick="app.sendMessage()">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profilePage">
+            <h2 class="mb-4"><i class="bi bi-person-circle"></i> Profil</h2>
+            
+            <div class="card-custom card">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-circle" style="font-size: 5rem; color: var(--primary);"></i>
+                    <h4 class="mt-3">Pengguna Jokiinaja</h4>
+                    <p class="text-muted">Member sejak hari ini</p>
+                </div>
+            </div>
+            
+            <div class="card-custom card">
+                <div class="card-body">
+                    <h5 class="mb-3">Pengaturan</h5>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span><i class="bi bi-bell"></i> Notifikasi</span>
+                        <select class="form-select w-50" id="notificationMode">
+                            <option value="normal">Normal</option>
+                            <option value="light">Ringan</option>
+                            <option value="silent">Senyap</option>
+                        </select>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-moon"></i> Dark Mode</span>
+                        <button class="btn btn-sm btn-primary-custom" onclick="app.toggleDarkMode()">Toggle</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-custom card">
+                <div class="card-body">
+                    <h5 class="mb-3">Statistik</h5>
+                    <p><i class="bi bi-check-circle text-success"></i> Total Pesanan: <strong id="totalOrders">0</strong></p>
+                    <p><i class="bi bi-clock text-warning"></i> Sedang Diproses: <strong id="processingOrders">0</strong></p>
+                    <p><i class="bi bi-star-fill text-warning"></i> Rating Rata-rata: <strong>4.8/5.0</strong></p>
+                </div>
+            </div>
+            
+            <button class="btn btn-outline-danger w-100 mt-3" onclick="app.clearAllData()">
+                <i class="bi bi-trash"></i> Hapus Semua Data
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="bottom-nav-item active" onclick="app.showPage('homePage')">
+            <i class="bi bi-house-fill"></i>
+            <small>Home</small>
+        </div>
+        <div class="bottom-nav-item" onclick="app.showPage('ordersPage')">
+            <i class="bi bi-list-check"></i>
+            <small>Pesanan</small>
+        </div>
+        <div class="bottom-nav-item" onclick="app.showPage('chatPage')">
+            <i class="bi bi-chat-dots-fill"></i>
+            <small>Chat</small>
+        </div>
+        <div class="bottom-nav-item" onclick="app.showPage('profilePage')">
+            <i class="bi bi-person-fill"></i>
+            <small>Profil</small>
+        </div>
+    </div>
+
+    <script>
+        // Application State Management
+        const app = {
+            currentPage: 'homePage',
+            selectedPackage: null,
+            selectedPrice: 0,
+            uploadedFiles: [],
+            orders: [],
+            chatMessages: [],
+            
+            init() {
+                this.loadData();
+                this.setupEventListeners();
+                this.registerServiceWorker();
+                this.setupManifest();
+                this.renderOrders();
+                this.renderChat();
+                this.updateStats();
+            },
+            
+            loadData() {
+                const savedOrders = localStorage.getItem('jokiinaja_orders');
+                const savedMessages = localStorage.getItem('jokiinaja_messages');
+                const darkMode = localStorage.getItem('jokiinaja_darkmode');
+                
+                if (savedOrders) this.orders = JSON.parse(savedOrders);
+                if (savedMessages) this.chatMessages = JSON.parse(savedMessages);
+                if (darkMode === 'true') document.body.classList.add('dark-mode');
+            },
+            
+            saveData() {
+                localStorage.setItem('jokiinaja_orders', JSON.stringify(this.orders));
+                localStorage.setItem('jokiinaja_messages', JSON.stringify(this.chatMessages));
+            },
+            
+            setupEventListeners() {
+                // File upload
+                const fileArea = document.getElementById('fileUploadArea');
+                const fileInput = document.getElementById('fileInput');
+                
+                fileArea.onclick = () => fileInput.click();
+                
+                fileArea.ondragover = (e) => {
+                    e.preventDefault();
+                    fileArea.classList.add('dragover');
+                };
+                
+                fileArea.ondragleave = () => {
+                    fileArea.classList.remove('dragover');
+                };
+                
+                fileArea.ondrop = (e) => {
+                    e.preventDefault();
+                    fileArea.classList.remove('dragover');
+                    this.handleFiles(e.dataTransfer.files);
+                };
+                
+                fileInput.onchange = (e) => {
+                    this.handleFiles(e.target.files);
+                };
+                
+                // Chat enter key
+                document.getElementById('chatInput').onkeypress = (e) => {
+                    if (e.key === 'Enter') this.sendMessage();
+                };
+                
+                // Auto-save draft
+                document.getElementById('orderDescription').oninput = () => {
+                    localStorage.setItem('jokiinaja_draft', document.getElementById('orderDescription').value);
+                };
+                
+                const draft = localStorage.getItem('jokiinaja_draft');
+                if (draft) document.getElementById('orderDescription').value = draft;
+            },
+            
+            showPage(pageId) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+                
+                document.getElementById(pageId).classList.add('active');
+                
+                const navItems = document.querySelectorAll('.bottom-nav-item');
+                if (pageId === 'homePage') navItems[0].classList.add('active');
+                if (pageId === 'ordersPage') navItems[1].classList.add('active');
+                if (pageId === 'chatPage') navItems[2].classList.add('active');
+                if (pageId === 'profilePage') navItems[3].classList.add('active');
+                
+                this.currentPage = pageId;
+                
+                if (pageId === 'ordersPage') this.renderOrders();
+                if (pageId === 'chatPage') this.renderChat();
+                if (pageId === 'profilePage') this.updateStats();
+            },
+            
+            selectPackage(type, price) {
+                document.querySelectorAll('.package-card').forEach(card => card.classList.remove('selected'));
+                event.target.closest('.package-card').classList.add('selected');
+                
+                this.selectedPackage = type;
+                this.selectedPrice = price;
+                document.getElementById('totalPrice').textContent = `Rp ${price.toLocaleString('id-ID')}`;
+            },
+            
+            handleFiles(files) {
+                const fileList = document.getElementById('fileList');
+                fileList.innerHTML = '';
+                
+                Array.from(files).forEach(file => {
+                    this.uploadedFiles.push(file.name);
+                    const badge = document.createElement('span');
+                    badge.className = 'badge bg-primary me-2 mb-2';
+                    badge.innerHTML = `<i class="bi bi-file-earmark"></i> ${file.name}`;
+                    fileList.appendChild(badge);
+                });
+            },
+            
+            submitOrder() {
+                if (!this.selectedPackage) {
+                    alert('Pilih paket terlebih dahulu!');
+                    return;
+                }
+                
+                const description = document.getElementById('orderDescription').value;
+                const animationType = document.getElementById('animationType').value;
+                
+                if (!description) {
+                    alert('Isi deskripsi pesanan!');
+                    return;
+                }
+                
+                const order = {
+                    id: Date.now(),
+                    package: this.selectedPackage,
+                    price: this.selectedPrice,
+                    description,
+                    animationType,
+                    files: [...this.uploadedFiles],
+                    status: 'pending',
+                    progress: 0,
+                    stages: [
+                        { name: 'Konsep', status: 'active', progress: 0 },
+                        { name: 'Produksi', status: 'pending', progress: 0 },
+                        { name: 'Revisi', status: 'pending', progress: 0 },
+                        { name: 'Final', status: 'pending', progress: 0 }
+                    ],
+                    createdAt: new Date().toISOString()
+                };
+                
+                this.orders.push(order);
+                this.saveData();
+                
+                // Clear form
+                document.getElementById('orderDescription').value = '';
+                document.getElementById('fileList').innerHTML = '';
+                this.uploadedFiles = [];
+                this.selectedPackage = null;
+                this.selectedPrice = 0;
+                document.getElementById('totalPrice').textContent = 'Rp 0';
+                document.querySelectorAll('.package-card').forEach(card => card.classList.remove('selected'));
+                localStorage.removeItem('jokiinaja_draft');
+                
+                this.showNotification('Pesanan berhasil dibuat! 🎉');
+                this.showPage('ordersPage');
+                
+                // Simulate progress update
+                setTimeout(() => {
+                    this.simulateProgress(order.id);
+                }, 3000);
+            },
+            
+            renderOrders() {
